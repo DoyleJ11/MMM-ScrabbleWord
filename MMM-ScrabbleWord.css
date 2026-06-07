@@ -1,0 +1,143 @@
+/* NOTE: in MagicMirror this file is injected GLOBALLY into the whole mirror.
+   So scope everything under your own classes — never style bare `body`, `div`,
+   etc. here, or you'll affect every other module. (The test page's dark
+   background lives in test.html instead, for exactly this reason.) */
+
+.wordContainer {
+  /* One place to resize everything — children scale off --tile-size. */
+  --tile-size: 72px;
+  --tile-radius: 12px;
+  --wood: #eccb8e;
+  --wood-dark: #d8ab66;
+  --ink: #1a1a1a;
+
+  display: flex;
+  justify-content: center; /* center the tiles within the full-width region */
+  gap: 10px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  perspective: 800px; /* gives the tile flip-in real 3-D depth */
+}
+
+.tile {
+  position: relative; /* lets .score anchor to the corner */
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--tile-radius);
+
+  /* Three stacked layers, top to bottom:
+     1) a glossy white highlight sweeping from the top-left,
+     2) faint vertical "grain" streaks,
+     3) the base wood, slightly darker at the bottom. */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0) 40%
+    ),
+    repeating-linear-gradient(
+      96deg,
+      rgba(150, 100, 40, 0) 0px,
+      rgba(150, 100, 40, 0.06) 5px,
+      rgba(150, 100, 40, 0) 11px
+    ),
+    linear-gradient(170deg, var(--wood) 0%, var(--wood-dark) 100%);
+
+  /* The 3-D tile feel: bright inner top-left edge, dark inner bottom-right
+     edge (the bevel), plus a soft drop shadow underneath. */
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.7),
+    inset -3px -4px 6px rgba(120, 75, 25, 0.35),
+    0 4px 7px rgba(0, 0, 0, 0.45);
+
+  display: grid;
+  place-items: center; /* centers the big letter */
+
+  /* Each tile flips down into place; renderTiles() staggers them with an
+     inline animation-delay so they cascade left-to-right. */
+  animation: tileFlipIn 0.45s ease-out both;
+  backface-visibility: hidden;
+}
+
+.letter {
+  font-size: calc(var(--tile-size) * 0.6);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.score {
+  position: absolute; /* tuck into the bottom-right corner */
+  right: calc(var(--tile-size) * 0.11);
+  bottom: calc(var(--tile-size) * 0.05);
+  font-size: calc(var(--tile-size) * 0.22);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center the tiles row, score, and definition */
+  gap: 14px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.definition {
+  max-width: 550px; /* a tidy column instead of full-screen width */
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif; /* "dictionary" feel */
+}
+
+.defMeta {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pronunciation {
+  font-style: italic;
+  color: #9a9a9a;
+  font-size: 16px;
+}
+
+.pos {
+  font-style: italic;
+  color: #c9a86a; /* muted gold, distinct from the gray pronunciation */
+  font-size: 14px;
+}
+
+/* dictionary-style \pronunciation\ slashes */
+.pronunciation::before {
+  content: "\\";
+}
+.pronunciation::after {
+  content: "\\";
+}
+
+.definitionText {
+  color: #cfcfcf;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.countdown {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+@keyframes tileFlipIn {
+  from {
+    opacity: 0;
+    transform: rotateX(-90deg) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}

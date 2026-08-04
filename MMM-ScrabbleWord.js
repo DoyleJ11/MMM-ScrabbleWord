@@ -9,16 +9,10 @@ Module.register("MMM-ScrabbleWord", {
     // Used only in compliment mode — one is chosen per day (deterministic).
     compliments: [
       {
-        word: "",
-        definition: "",
-        pronunciation: "",
-        partOfSpeech: "",
-      },
-      {
         word: "ALYSSA",
         definition:
           "The most beautiful, talented, hardworking woman I've ever met. The absolute love of my life.",
-        pronunciation: "uh-liss-uh",
+        pronunciation: "uh·liss·uh",
         partOfSpeech: "noun",
       },
       {
@@ -36,20 +30,14 @@ Module.register("MMM-ScrabbleWord", {
       {
         word: "BǍOBÈI",
         definition: "我好爱你，我美丽的宝贝",
-        pronunciation: "bow³·bay⁴",
+        pronunciation: "bow³·bae⁴",
         partOfSpeech: "noun",
       },
       {
-        word: "TONK",
+        word: "TUNK",
         definition:
-          "You're my tonk. I'm your tonk. We're tonkin' together forever.",
-        pronunciation: "tawn·kuh",
-        partOfSpeech: "noun",
-      },
-      {
-        word: "BǍOBÈI",
-        definition: "我好爱你，我美丽的宝贝",
-        pronunciation: "bow3·bay4",
+          "You're my tunk. I'm your tunk. We're tunkin' together forever.",
+        pronunciation: "tuhn·kuh",
         partOfSpeech: "noun",
       },
       {
@@ -107,6 +95,88 @@ Module.register("MMM-ScrabbleWord", {
           "Having or bringing good fortune, or experiencing positive outcomes that happen purely by chance. See also: Jackson Doyle - Luckiest man alive.",
         pronunciation: "luh·kee",
         partOfSpeech: "adjective",
+      },
+      {
+        word: "CAPTIVATING",
+        definition:
+          "The way you light up telling a story about your day. I could listen forever.",
+        pronunciation: "kap·tuh·vay·tuhng",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "GORGEOUS",
+        definition:
+          "See also: RADIANT, BREATHTAKING, and every photo on my phone.",
+        pronunciation: "gor·juhs",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "THOUGHTFUL",
+        definition:
+          "You have a remarkable talent for remembering the little things and using it to give the most thoughtful gifts I've ever received.",
+        pronunciation: "thawt·fl",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "RESILIENT",
+        definition:
+          "No matter what life throws at you, or how busy your week gets, you always persevere. It's honestly a little scary how resilient you are...",
+        pronunciation: "ruh·zil·yuhnt",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "MASTERPIECE",
+        definition: "A work of outstanding artistry. See also: Our son Simon.",
+        pronunciation: "mas·ter·pees",
+        partOfSpeech: "noun",
+      },
+      {
+        word: "FAVORITE",
+        definition:
+          "You are my favorite person to be with during the easy and the hard days. My favorite person to have by my side. To laugh and cry with. Always you.",
+        pronunciation: "fay·vruht",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "WEIRDO",
+        definition:
+          "Term of highest endearment. My favorite weird lil guy, perfectly matched with yours truly.",
+        pronunciation: "weer·doh",
+        partOfSpeech: "noun",
+      },
+      {
+        word: "MĚILÌ",
+        definition: "美丽 - 'beautiful'. 就是你.",
+        pronunciation: "may³·lee⁴",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "FEARLESS",
+        definition:
+          "You're never afraid to try something new. Even when that results in ordering disappointing food, you don't let that deter you.",
+        pronunciation: "feer·luhs",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "STUNNING",
+        definition:
+          "Causing momentary loss of speech. Occurs every time you walk out ready to go.",
+        pronunciation: "stuh·nuhng",
+        partOfSpeech: "adjective",
+      },
+      {
+        word: "MUSE",
+        definition:
+          "The reason behind every romantic thing I've ever done or will ever do.",
+        pronunciation: "myooz",
+        partOfSpeech: "noun",
+      },
+      {
+        word: "NǙSHÉN",
+        definition:
+          "女神 - 'goddess, muse, diva'. No further definition required.",
+        pronunciation: "nyoo³·shen²",
+        partOfSpeech: "noun",
       },
     ],
   },
@@ -218,7 +288,7 @@ Module.register("MMM-ScrabbleWord", {
   },
 
   getStyles: function () {
-    return ["MMM-ScrabbleWord.css"];
+    return [this.file("css/MMM-ScrabbleWord.css")];
   },
 
   getDom: function () {
